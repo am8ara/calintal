@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Izin Tinggal</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: #e0f0ff; /* Mirip lightblue */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background-color: #f0f8ff; /* AliceBlue */
+        }
+        .header img {
+            width: 60px;
+            height: 60px;
+            margin-right: 15px;
+        }
+        .header h1 {
+            font-size: 1.5em;
+            color: #00008B; /* DarkBlue */
+            margin: 0;
+            line-height: 1.2;
+        }
+        form {
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        form label {
+            font-weight: bold;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        input[type="date"] {
+            width: 95%;
+            padding: 10px;
+            font-size: 1.1em;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #0000CD; /* MediumBlue */
+            background-color: #fff;
+            border: 2px solid #0000CD;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #f0f0f0;
+        }
+        .hasil {
+            padding: 20px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        .hasil-item {
+            margin-bottom: 10px;
+        }
+        .hasil-item strong {
+            color: #333;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="{{ url_for('static', filename='logo_imigrasi.png') }}" alt="Logo Imigrasi">
+            <h1>Kalkulator Izin Tinggal<br>Ditjen Imigrasi</h1>
+        </div>
+
+        <form method="POST" action="/">
+            <label for="tanggal_masuk">Pilih Tanggal Masuk:</label>
+            
+            <input type="date" id="tanggal_masuk" name="tanggal_masuk" required>
+            
+            <button type="submit">Hitung</button>
+        </form>
+
+        {% if hasil %}
+        <div class="hasil">
+            
+            {% if hasil.error %}
+                <p class="error">{{ hasil.error }}</p>
+
+            {% else %}
+                <div class="hasil-item">
+                    <strong>Tanggal Masuk (Hari ke-1):</strong><br>
+                    {{ hasil.awal }}
+                </div>
+                <hr>
+                <strong>--- Perkiraan Izin Tinggal ---</strong>
+                
+                {% for durasi, tanggal in hasil.perkiraan %}
+                <div class="hasil-item">
+                    <strong>Hari ke-{{ durasi }}:</strong><br>
+                    {{ tanggal }}
+                </div>
+                {% endfor %}
+            {% endif %}
+            
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
